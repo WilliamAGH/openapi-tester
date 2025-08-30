@@ -1,0 +1,32 @@
+# Example configuration for a Spring Boot application with SpringDoc OpenAPI
+openapi:
+  url: "http://localhost:8080/v3/api-docs"
+  timeout: 15
+  retry_attempts: 3
+
+authentication:
+  method: "bearer"
+  token: "${JWT_TOKEN}"
+  api_key_header: "X-API-Key"
+  api_key_value: "${API_KEY}"
+
+rate_limiting:
+  requests_per_minute: 60  # Conservative for development
+  backoff_base_delay: 2
+  backoff_max_delay: 60
+  bypass_secret: "${CLIENT_SECRET}"
+
+ui:
+  theme: "dark"
+  colors:
+    success: "#00FF00"
+    error: "#FF0000"
+    warning: "#FFFF00"
+    info: "#0000FF"
+
+testing:
+  concurrency: 3
+  domains_parallel: false
+  include_auth_endpoints: true
+  cache_detection: true
+  response_validation: true

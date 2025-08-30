@@ -1,0 +1,32 @@
+# Default configuration for OpenAPI Tester
+openapi:
+  url: "http://localhost:8080/v3/api-docs"
+  timeout: 10
+  retry_attempts: 3
+
+authentication:
+  method: "bearer"  # none, bearer, api_key, basic, custom
+  token: "${AUTH_TOKEN}"
+  api_key_header: "X-API-Key"
+  api_key_value: "${API_KEY}"
+
+rate_limiting:
+  requests_per_minute: 120
+  backoff_base_delay: 1
+  backoff_max_delay: 30
+  bypass_secret: "${CLIENT_SECRET}"
+
+ui:
+  theme: "dark"  # dark, light, auto
+  colors:
+    success: "green"
+    error: "red"
+    warning: "yellow"
+    info: "blue"
+
+testing:
+  concurrency: 5
+  domains_parallel: false
+  include_auth_endpoints: false
+  cache_detection: true
+  response_validation: true
